@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
+import Provider from "@/Provider";
 
 export const metadata: Metadata = {
   title: "Snapcart | 10 minutes grocery Delivery App",
@@ -14,7 +15,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="w-full min-h-screen bg-linear-to-b from-green-100">
+        <Provider>
+          {children}
+        </Provider>
+        </body>
     </html>
   );
 }

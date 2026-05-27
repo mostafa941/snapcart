@@ -1,8 +1,14 @@
-import React from 'react'
+"use client"
+import RegisterForm from '@/Components/RegisterForm'
+import Welcome from '@/Components/Welcome'
+import React, { useState } from 'react'
 
 function Register() {
+  const [step, setStep] = useState(1)
   return (
-    <div>Register</div>
+    <div>
+      {step == 1 ? <Welcome nextStep={setStep}/> : <RegisterForm previousStep={setStep} />}
+    </div>
   )
 }
 
