@@ -18,6 +18,7 @@ type propType = {
 import googleImage from "@/assets/google.png";
 import axios from "axios";
 import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 function RegisterForm({ previousStep }: propType) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -161,7 +162,7 @@ function RegisterForm({ previousStep }: propType) {
           <span className="flex-1 h-px bg-gray-300"></span>
         </div>
 
-        <button className="w-full flex items-center justify-center gap-3 border border-gray-300 hover:bg-gray-50 py-3 rounded-xl text-gray-700 transition-all duration-200 font-medium cursor-pointer">
+        <button type="button" onClick={() => {signIn("google")}} className="w-full flex items-center justify-center gap-3 border border-gray-300 hover:bg-gray-50 py-3 rounded-xl text-gray-700 transition-all duration-200 font-medium cursor-pointer">
           <Image src={googleImage} width={20} height={20} alt="googleImage" />
           Continue with Google
         </button>
