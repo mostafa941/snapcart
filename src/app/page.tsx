@@ -1,6 +1,9 @@
 import { auth } from "@/auth";
+import AdminDashboard from "@/Components/AdminDashboard";
+import DeliveryBoy from "@/Components/DeliveryBoy";
 import EditRoleMobile from "@/Components/EditRoleMobile";
 import Nav from "@/Components/Nav";
+import UserDashboard from "@/Components/UserDashboard";
 import connectDB from "@/lib/db";
 import User from "@/models/user.model";
 import { redirect } from "next/navigation";
@@ -15,7 +18,7 @@ async function Home() {
     redirect("/login")
   }
 
-  const inComplete = !user.mobile || !user.role || (!user.mobile && user.role == "user")
+ const inComplete = !user.mobile || !user.role;
 
   if (inComplete) {
     return <EditRoleMobile/>
@@ -24,6 +27,11 @@ const plainUser = JSON.parse(JSON.stringify(user))
   return(
     <>
       <Nav user={plainUser}/>
+      {user.role == "user" ? (
+        <UserDashboard/>
+      ):user.role == "admin" ? (
+        <AdminDashboard/>
+      ): <DeliveryBoy/>}
     </>
   )
 }
