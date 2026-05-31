@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
 import EditRoleMobile from "@/Components/EditRoleMobile";
+import Nav from "@/Components/Nav";
 import connectDB from "@/lib/db";
 import User from "@/models/user.model";
 import { redirect } from "next/navigation";
@@ -19,11 +20,11 @@ async function Home() {
   if (inComplete) {
     return <EditRoleMobile/>
   }
-
+const plainUser = JSON.parse(JSON.stringify(user))
   return(
-    <div>
-      
-    </div>
+    <>
+      <Nav user={plainUser}/>
+    </>
   )
 }
 
