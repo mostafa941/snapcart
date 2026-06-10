@@ -1,8 +1,10 @@
 "use client";
 import axios from "axios";
-import { ArrowRight, Bike, User, UserCog } from "lucide-react";
+import { ArrowRight, Bike, Router, User, UserCog } from "lucide-react";
 import { motion } from "motion/react";
+import { useSession } from "next-auth/react";
 import { redirect } from "next/navigation";
+import { useRouter } from 'next/navigation';
 import { useState } from "react";
 
 function EditRoleMobile() {
@@ -15,7 +17,8 @@ function EditRoleMobile() {
   const [selectedRole, setSelectedRole] = useState("");
   const [mobile, setMobile] = useState("");
   const [loading, setLoading] = useState(false);
-
+const router = useRouter()
+const {update} = useSession()
   const handelEdit = async() => { 
      setLoading(false);
     try {
@@ -25,7 +28,9 @@ function EditRoleMobile() {
             mobile
         })
 
-        redirect("/")
+        await update({role:selectedRole})
+
+        router.push("/")
     } catch (error) {
        console.log("Error updating profile:", error);
        setLoading(false);
